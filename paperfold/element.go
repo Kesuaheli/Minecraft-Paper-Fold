@@ -1,4 +1,4 @@
-package pxpc
+package paperfold
 
 import (
 	"image"

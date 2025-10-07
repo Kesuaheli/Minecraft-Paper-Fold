@@ -7,8 +7,8 @@ import (
 	"image/png"
 	"os"
 
-	"github.com/Kesuaheli/papercraft/cat"
-	"github.com/Kesuaheli/papercraft/pxpc"
+	"github.com/Kesuaheli/Minecraft-Paper-Fold/cat"
+	"github.com/Kesuaheli/Minecraft-Paper-Fold/paperfold"
 )
 
 var (
@@ -41,10 +41,13 @@ func main() {
 	}
 	file.Close()
 
-	var Type pxpc.Type
+	var Type paperfold.Type
 	switch flagType {
 	case cat.FLAG_TYPE:
 		Type = cat.New(sourceImg)
+	default:
+		fmt.Printf("unknown type: %s\n", flagType)
+		os.Exit(1)
 	}
 	resultImg := Type.Export()
 

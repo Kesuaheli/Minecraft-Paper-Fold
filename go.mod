@@ -1,4 +1,4 @@
-module github.com/Kesuaheli/papercraft
+module github.com/Kesuaheli/Minecraft-Paper-Fold
 
 go 1.23.1
 
