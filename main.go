@@ -7,6 +7,7 @@ import (
 	"image/png"
 	"os"
 
+	"github.com/Kesuaheli/papercraft/cat"
 	"github.com/Kesuaheli/papercraft/pxpc"
 )
 
@@ -42,6 +43,8 @@ func main() {
 
 	var Type pxpc.Type
 	switch flagType {
+	case cat.FLAG_TYPE:
+		Type = cat.New(sourceImg)
 	}
 	resultImg := Type.Export()
 
