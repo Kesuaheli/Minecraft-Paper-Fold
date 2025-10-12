@@ -11,8 +11,8 @@ import (
 )
 
 const (
-	Width  = 592
-	Height = 840
+	Width  = 830
+	Height = 1174
 )
 
 type Type interface {

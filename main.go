@@ -9,6 +9,7 @@ import (
 
 	"github.com/Kesuaheli/Minecraft-Paper-Fold/cat"
 	"github.com/Kesuaheli/Minecraft-Paper-Fold/paperfold"
+	"github.com/Kesuaheli/Minecraft-Paper-Fold/player"
 )
 
 var (
@@ -18,7 +19,7 @@ var (
 )
 
 func init() {
-	flag.StringVar(&flagType, "type", "player", "The type of the entity or mob. Defaults to \"player\".")
+	flag.StringVar(&flagType, "type", "player_wide", "The type of the entity or mob. Defaults to \"player\".")
 }
 
 func main() {
@@ -45,6 +46,8 @@ func main() {
 	switch flagType {
 	case cat.FLAG_TYPE:
 		Type = cat.New(sourceImg)
+	case player.FLAG_TYPE_WIDE, player.FLAG_TYPE_SLIM:
+		Type = player.New(sourceImg, flagType)
 	default:
 		fmt.Printf("unknown type: %s\n", flagType)
 		os.Exit(1)
